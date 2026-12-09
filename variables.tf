@@ -41,6 +41,11 @@ Optional:
             - value (required)
         - uri (required)
         - version (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -88,6 +93,12 @@ EOT
       }))
       uri     = string
       version = optional(string)
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
     }))
   }))
   validation {
