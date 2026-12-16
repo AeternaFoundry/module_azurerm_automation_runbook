@@ -120,6 +120,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.automation_runbooks : (
+        length(trimspace(v.location)) > 0
+      )
+    ])
+    error_message = "must not be empty"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.automation_runbooks : (
         length(v.resource_group_name) <= 90
       )
     ])
@@ -155,7 +163,7 @@ EOT
         contains(["Graph", "GraphPowerShell", "GraphPowerShellWorkflow", "PowerShell", "PowerShell72", "PowerShellWorkflow", "Python", "Python3", "Python2", "Script"], v.runbook_type)
       )
     ])
-    error_message = "must be one of: Graph, GraphPowerShell, GraphPowerShellWorkflow, PowerShell, PowerShell72, PowerShellWorkflow, Python, Python3, Python2, Script"
+    error_message = "must be one of: \"Graph\", \"GraphPowerShell\", \"GraphPowerShellWorkflow\", \"PowerShell\", \"PowerShell72\", \"PowerShellWorkflow\", \"Python\", \"Python3\", \"Python2\", \"Script\""
   }
   validation {
     condition = alltrue([
@@ -237,6 +245,6 @@ EOT
     ])
     error_message = "[from tags.Validate: invalid when len(value) > 50]"
   }
-  # Note: 5 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 4 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
